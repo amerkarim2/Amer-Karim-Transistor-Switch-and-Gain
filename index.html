@@ -131,7 +131,7 @@
   كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
 </footer>
 
-<script src="lib.js?v=20261212"></script>
+<script src="lib.js?v=20261212d"></script>
 <script>
 (function () {
   function $(id) { return document.getElementById(id); }
@@ -193,7 +193,9 @@
       var d = Transistor.dissipation(vce, ic, Number($('th').value));
       $('heatOut').innerHTML = '<b>' + fmt(d.powerW) + '</b>';
       $('riseOut').textContent = fmt(d.riseC);
-      good('note4', 'الترانزستور بيبدد ' + iso(fmt(d.powerW) + ' W') + '، وحرارة الوصلة بتعلى ' + iso(fmt(d.riseC) + ' K') + '.');
+      good('note4', d.powerW < 1e-12
+        ? 'الترانزستور في التشبع، فالجهد بين طرفيه صفر تقريباً ومفيش حرارة تقريباً. جرّب مقاومة قاعدة أكبر عشان تشوف منطقة التكبير.'
+        : 'الترانزستور بيبدد ' + iso(fmt(d.powerW) + ' W') + '، وحرارة الوصلة بتعلى ' + iso(fmt(d.riseC) + ' K') + '.');
     } catch (e) { bad(['heatOut', 'riseOut'], 'note4', e); }
   }
 
