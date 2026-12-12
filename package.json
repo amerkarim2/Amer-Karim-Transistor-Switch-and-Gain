@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-transistor-switch-and-gain",
+  "version": "1.0.0",
+  "description": "The transistor as a switch in Arabic: base current from the input and the base resistor, the collector current it allows, saturation, the load resistor, the LED resistor and the heat",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["physics", "electronics", "transistor", "current gain", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
