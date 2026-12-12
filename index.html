@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · الترانزستور كمفتاح والتكبير</title>
+<meta name="description" content="الترانزستور كمفتاح: تيار القاعدة من جهد الدخل، والتيار اللي التكبير بيسمح به، والتشبع، ومقاومات القاعدة والحمل والليد، والحرارة.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#4b3d57; --dim:#8d7f99; --pink:#c2648f; --lilac:#9b7ad0; --line:rgba(196,160,205,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #fbe0ee 0%, rgba(251,224,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #e6dcfb 0%, rgba(230,220,251,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #e3f0fd 0%, rgba(227,240,253,0) 65%),
+      linear-gradient(180deg, #fffafd 0%, #f8f3fe 52%, #f4f8ff 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:860px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--pink); }
+  .sub { margin:0 auto; max-width:660px; color:var(--dim); font-size:14.5px; }
+  main { max-width:860px; margin:0 auto; padding:8px 20px 40px; }
+  .card, .pick {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(150,116,176,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .pick { display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; margin-bottom:6px; }
+  .pick strong { font-weight:600; font-size:15px; }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number] {
+    font-family:"Cascadia Mono", Consolas, "Courier New", monospace; font-size:15px; color:var(--ink);
+    background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:14px;
+    padding:9px 12px; width:104px; direction:ltr; text-align:left;
+  }
+  input[type=number]:focus { outline:2px solid rgba(194,100,143,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:7px; font-size:14px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:660px) { .out.two { grid-template-columns:1fr 1fr; } .out.three { grid-template-columns:1fr 1fr 1fr; } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:17px; color:#5d4b6b; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--pink); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#6f8f76; }
+  footer { max-width:860px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card, .pick { padding:16px; border-radius:18px; } input[type=number] { width:88px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· الترانزستور كمفتاح والتكبير</span></h1>
+  <p class="sub">تيار صغير في القاعدة بيفتح تيار كبير في المجمع. الصفحة بتحسب تيار القاعدة، والتيار اللي التكبير بيسمح بيه، واللي مقاومة الحمل بتسمح بيه، وتشوف هو في التشبع ولا في منطقة التكبير.</p>
+</header>
+
+<main>
+  <section class="pick">
+    <strong>الدائرة</strong>
+    <span class="field"><label for="vin">جهد الدخل (V)</label><input type="number" id="vin" value="5" step="0.5"></span>
+    <span class="field"><label for="rb">مقاومة القاعدة (Ω)</label><input type="number" id="rb" value="1000" step="100"></span>
+    <span class="field"><label for="hfe">معامل التكبير</label><input type="number" id="hfe" value="100" step="10"></span>
+    <span class="field"><label for="vcc">جهد التغذية (V)</label><input type="number" id="vcc" value="12" step="1"></span>
+    <span class="field"><label for="rc">مقاومة الحمل (Ω)</label><input type="number" id="rc" value="220" step="10"></span>
+  </section>
+
+  <section class="card">
+    <h2>١. حالة الترانزستور</h2>
+    <p class="hint"><span class="ltr">I_B = (V_in − V_BE)/R_B</span>، و <span class="ltr">I_C = h_FE · I_B</span>، بس بشرط ما يزيدش عن <span class="ltr">V_CC/R_C</span>.</p>
+    <div class="out three">
+      <div class="cell"><div class="k">تيار القاعدة (mA)</div><div class="v" id="ibOut">-</div></div>
+      <div class="cell"><div class="k">التيار اللي التكبير بيسمح بيه (mA)</div><div class="v" id="icAllowOut">-</div></div>
+      <div class="cell"><div class="k">التيار الفعلي في المجمع (mA)</div><div class="v" id="icOut">-</div></div>
+      <div class="cell"><div class="k">أقصى تيار للحمل (mA)</div><div class="v" id="icMaxOut">-</div></div>
+      <div class="cell"><div class="k">الجهد بين المجمع والباعث (V)</div><div class="v" id="vceOut">-</div></div>
+      <div class="cell"><div class="k">الحالة</div><div class="v" id="stateOut">-</div></div>
+    </div>
+    <div class="msg" id="note1"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. مقاومة القاعدة لمطلوب معين</h2>
+    <p class="hint">لو عايز تيار معين في المجمع، تيار القاعدة هو التيار ده مقسوم على التكبير.</p>
+    <div class="row">
+      <span class="field"><label for="wantIc">تيار المجمع المطلوب (mA)</label><input type="number" id="wantIc" value="10" step="1"></span>
+    </div>
+    <div class="out two">
+      <div class="cell"><div class="k">تيار القاعدة المطلوب (mA)</div><div class="v" id="wantIbOut">-</div></div>
+      <div class="cell"><div class="k">مقاومة القاعدة (Ω)</div><div class="v" id="wantRbOut">-</div></div>
+    </div>
+    <div class="msg" id="note2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. مقاومة الليد</h2>
+    <p class="hint"><span class="ltr">R = (V_CC − V_f)/I</span>: المقاومة بتاخد الفرق اللي الليد مش شايله.</p>
+    <div class="row">
+      <span class="field"><label for="vf">جهد تشغيل الليد (V)</label><input type="number" id="vf" value="2" step="0.1"></span>
+      <span class="field"><label for="ledI">تيار الليد (mA)</label><input type="number" id="ledI" value="20" step="5"></span>
+    </div>
+    <div class="out three">
+      <div class="cell"><div class="k">المقاومة (Ω)</div><div class="v" id="ledROut">-</div></div>
+      <div class="cell"><div class="k">القدرة في المقاومة (W)</div><div class="v" id="ledPOut">-</div></div>
+      <div class="cell"><div class="k">القدرة في الليد (W)</div><div class="v" id="ledVOut">-</div></div>
+    </div>
+    <div class="msg" id="note3"></div>
+  </section>
+
+  <section class="card">
+    <h2>٤. الحرارة</h2>
+    <p class="hint"><span class="ltr">P = V_CE · I_C</span>: الحرارة بتزيد في منطقة التكبير وتقل في التشبع لأن الجهد بين الطرفين بيقرب من الصفر.</p>
+    <div class="row">
+      <span class="field"><label for="th">المقاومة الحرارية (K/W)</label><input type="number" id="th" value="200" step="10"></span>
+    </div>
+    <div class="out two">
+      <div class="cell"><div class="k">القدرة المبددة (W)</div><div class="v" id="heatOut">-</div></div>
+      <div class="cell"><div class="k">ارتفاع حرارة الوصلة (K)</div><div class="v" id="riseOut">-</div></div>
+    </div>
+    <div class="msg" id="note4"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function iso(t) { return '\u2066' + t + '\u2069'; }
+  function fmt(v) {
+    if (Object.is(v, -0)) v = 0;
+    if (Math.abs(v) < 1e-9) return '0';
+    if (Math.abs(v) >= 1e6 || Math.abs(v) < 1e-3) return v.toExponential(3);
+    return String(Number(v.toPrecision(5)));
+  }
+  function bad(ids, msgId, err) {
+    ids.forEach(function (id) { $(id).textContent = '-'; });
+    var n = $(msgId); n.textContent = err.message; n.className = 'msg bad';
+  }
+  function good(msgId, text) { var n = $(msgId); n.textContent = text; n.className = 'msg good'; }
+
+  var last = null;
+
+  function runSwitch() {
+    try {
+      var s = Transistor.switchState(Number($('vin').value), Number($('rb').value), Number($('hfe').value), Number($('vcc').value), Number($('rc').value));
+      last = s;
+      $('ibOut').innerHTML = '<b>' + fmt(s.baseCurrent * 1000) + '</b>';
+      $('icAllowOut').textContent = fmt(s.collectorAllowed * 1000);
+      $('icOut').textContent = fmt(s.collectorCurrent * 1000);
+      $('icMaxOut').textContent = fmt(s.collectorMax * 1000);
+      $('vceOut').textContent = fmt(s.vce);
+      $('stateOut').textContent = s.saturated ? 'تشبع' : 'منطقة تكبير';
+      var lr = Transistor.loadResistor(Number($('vcc').value), s.collectorCurrent);
+      good('note1', s.saturated
+        ? 'الترانزستور في التشبع: التيار اللي التكبير بيسمح بيه أكبر من اللي الحمل بيسمح بيه، فالمجمع بيمرر ' + iso(fmt(s.collectorMax * 1000) + ' mA') + ' والجهد بين طرفيه صفر تقريباً، ومقاومة الحمل بتاخد ' + iso(fmt(lr.powerW) + ' W') + '.'
+        : 'الترانزستور في منطقة التكبير: تيار المجمع ' + iso(fmt(s.collectorCurrent * 1000) + ' mA') + '، والجهد بين المجمع والباعث ' + iso(fmt(s.vce) + ' V') + '، ومقاومة الحمل بتاخد ' + iso(fmt(lr.powerW) + ' W') + '.');
+    } catch (e) { bad(['ibOut', 'icAllowOut', 'icOut', 'icMaxOut', 'vceOut', 'stateOut'], 'note1', e); }
+  }
+
+  function runBase() {
+    try {
+      var r = Transistor.baseResistor(Number($('vin').value), Number($('hfe').value), Number($('wantIc').value) / 1000);
+      $('wantIbOut').innerHTML = '<b>' + fmt(r.baseCurrent * 1000) + '</b>';
+      $('wantRbOut').textContent = fmt(r.resistanceOhm);
+      good('note2', 'عشان تاخد ' + iso(fmt(Number($('wantIc').value)) + ' mA') + ' في المجمع محتاج ' + iso(fmt(r.baseCurrent * 1000) + ' mA') + ' في القاعدة، أي مقاومة ' + iso(fmt(r.resistanceOhm) + ' Ω') + '.');
+    } catch (e) { bad(['wantIbOut', 'wantRbOut'], 'note2', e); }
+  }
+
+  function runLed() {
+    try {
+      var r = Transistor.ledResistor(Number($('vcc').value), Number($('vf').value), Number($('ledI').value));
+      $('ledROut').innerHTML = '<b>' + fmt(r.resistanceOhm) + '</b>';
+      $('ledPOut').textContent = fmt(r.resistorPowerW);
+      $('ledVOut').textContent = fmt(r.ledPowerW);
+      good('note3', 'الليد محتاج مقاومة ' + iso(fmt(r.resistanceOhm) + ' Ω') + '، وهي بتاكل ' + iso(fmt(r.resistorPowerW) + ' W') + ' والليد بياخد ' + iso(fmt(r.ledPowerW) + ' W') + '.');
+    } catch (e) { bad(['ledROut', 'ledPOut', 'ledVOut'], 'note3', e); }
+  }
+
+  function runHeat() {
+    try {
+      var vce = last ? last.vce : 0;
+      var ic = last ? last.collectorCurrent : 0;
+      var d = Transistor.dissipation(vce, ic, Number($('th').value));
+      $('heatOut').innerHTML = '<b>' + fmt(d.powerW) + '</b>';
+      $('riseOut').textContent = fmt(d.riseC);
+      good('note4', 'الترانزستور بيبدد ' + iso(fmt(d.powerW) + ' W') + '، وحرارة الوصلة بتعلى ' + iso(fmt(d.riseC) + ' K') + '.');
+    } catch (e) { bad(['heatOut', 'riseOut'], 'note4', e); }
+  }
+
+  function all() { runSwitch(); runBase(); runLed(); runHeat(); }
+  ['vin', 'rb', 'hfe', 'vcc', 'rc', 'wantIc', 'vf', 'ledI', 'th'].forEach(function (id) { $(id).addEventListener('input', all); });
+  all();
+})();
+</script>
+</body>
+</html>
